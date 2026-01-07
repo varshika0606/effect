@@ -1,23 +1,23 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
+import { useState } from 'react';
 import './App.css';
+import News from './components/News'
+// import TimerApp from './components/TimerApp';
 
 function App() {
+      const [category,setCategory] = useState("general");
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* <TimerApp/> */}
+      <h1>News Application</h1>
+      <button onClick={() => setCategory("general")}>General</button>
+      <button onClick={() => setCategory("technology")}>Technology</button>
+      <button onClick={() => setCategory("sports")}>Sports</button>
+       
+       {/* Passing the category to news */}
+       <News category={category} />
+       
     </div>
   );
 }
